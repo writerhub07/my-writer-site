@@ -1,10 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>My Writer Site</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiskWala Player</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+width:90%;
+max-width:450px;
+background:#1e293b;
+padding:25px;
+border-radius:18px;
+box-shadow:0 0 25px rgba(0,0,0,.4);
+text-align:center;
+}
+
+h1{
+color:white;
+margin-bottom:8px;
+}
+
+p{
+color:#94a3b8;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+outline:none;
+font-size:15px;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+#result{
+margin-top:20px;
+color:#22c55e;
+word-break:break-word;
+}
+</style>
+
 </head>
 <body>
-<h1>My Writer Site</h1>
-<p>Hello World!</p>
+
+<div class="card">
+
+<h1>🎬 DiskWala Player</h1>
+
+<p>Paste your public DiskWala link below.</p>
+
+<input id="link" type="text" placeholder="Paste link here">
+
+<button onclick="playVideo()">Play Video</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function playVideo(){
+let link=document.getElementById("link").value.trim();
+
+if(link==""){
+document.getElementById("result").innerHTML="⚠️ Please enter a link.";
+return;
+}
+
+document.getElementById("result").innerHTML="✅ Link received:<br><br>"+link;
+}
+</script>
+
 </body>
 </html>
